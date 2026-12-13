@@ -79,7 +79,7 @@
         <div>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-emerald-400/20 border border-emerald-300/30 px-2.5 py-0.5 rounded-full mb-2 text-emerald-200">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            Complete • v1.0
+            Creator Pro • v2.0
           </span>
           <h1 class="text-2xl font-bold tracking-tight leading-tight">मेरा डेली ऐप</h1>
           <p id="today-date" class="text-slate-300 text-xs mt-1"></p>
@@ -232,6 +232,23 @@
             <p class="text-xs text-purple-100 mt-0.5">🟢 24×7 लाइव: auto-dm-server.onrender.com</p>
           </div>
         </div>
+        <!-- Live Server Auto-Sync Bar -->
+        <div class="mt-3 pt-3 border-t border-white/20 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-white/95">☁️ सीधा ऐप से सर्वर कंट्रोल (बिना GitHub)</span>
+            <span id="dm-sync-status" class="text-[10px] font-bold bg-white/20 text-white px-2 py-0.5 rounded-full">कनेक्ट करने के लिए Key डालें</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input
+              id="dm-server-key"
+              type="password"
+              placeholder="Verify Token डालें (जैसे: mera_secret_token_123)"
+              class="flex-1 bg-white/15 border border-white/25 rounded-xl px-3 py-1.5 text-xs text-white placeholder-purple-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+            />
+            <button type="button" id="dm-sync-push-btn" class="bg-white text-violet-700 hover:bg-purple-50 font-bold text-xs px-3 py-1.5 rounded-xl shrink-0 shadow-sm transition">☁️ सिंक</button>
+            <button type="button" id="dm-sync-pull-btn" class="bg-black/25 hover:bg-black/35 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl shrink-0 transition" title="सर्वर से रूल्स लाएँ">⬇️</button>
+          </div>
+        </div>
       </div>
 
       <form id="autodm-form" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
@@ -274,6 +291,13 @@
             required
           ></textarea>
         </div>
+        <label class="flex items-center justify-between gap-2 bg-violet-50/80 border border-violet-200/70 rounded-xl px-3 py-2.5 cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-violet-900">🔒 Follow-to-Unlock (पहले Follow ज़रूरी)</div>
+            <div class="text-[11px] text-violet-700/80">चालू होने पर पहले Follow बटन जाएगा, Follow करते ही लिंक मिलेगा</div>
+          </div>
+          <input id="dm-require-follow" type="checkbox" checked class="w-4 h-4 accent-violet-600 rounded shrink-0" />
+        </label>
         <div class="flex flex-col sm:flex-row gap-2">
           <input
             id="dm-link"
@@ -424,13 +448,278 @@
     <!-- PANEL 5: MORE TAB — RECIPES & REACTION GAME (NEW — Step 4 Complete!) -->
     <section id="panel-more" class="tab-panel space-y-4">
       <!-- Sub-tab switcher -->
-      <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-sm grid grid-cols-2 gap-1.5">
-        <button type="button" data-sub="recipes" class="more-sub-btn py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition">
+      <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-sm grid grid-cols-3 gap-1">
+        <button type="button" data-sub="studio" class="more-sub-btn py-2.5 px-1 rounded-xl text-[11px] font-bold bg-slate-900 text-white shadow-sm transition">
+          🎬 स्टूडियो
+        </button>
+        <button type="button" data-sub="recipes" class="more-sub-btn py-2.5 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-slate-100 transition">
           🍲 रेसिपी बॉक्स
         </button>
-        <button type="button" data-sub="game" class="more-sub-btn py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+        <button type="button" data-sub="game" class="more-sub-btn py-2.5 px-1 rounded-xl text-[11px] font-bold text-slate-600 hover:bg-slate-100 transition">
           🎮 रिएक्शन गेम
         </button>
+      </div>
+
+      <!-- SUB-PANEL 0: AI CREATOR STUDIO (Image + Voiceover + Video/Script) -->
+      <div id="subpanel-studio" class="space-y-4">
+        <!-- Studio Hero Card -->
+        <div class="bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-500 text-white rounded-3xl p-4 shadow-md relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-28 h-28 bg-white/15 rounded-full blur-xl pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">✨ क्रिएटर स्टूडियो Pro</span>
+              <h2 class="text-lg font-bold mt-1 leading-tight">इमेज • वॉयसओवर • वीडियो</h2>
+              <p class="text-xs text-white/85 mt-0.5">Reels और Shorts के लिए सब कुछ एक ही जगह</p>
+            </div>
+            <div class="text-right bg-black/20 rounded-2xl px-3 py-2 backdrop-blur-sm shrink-0">
+              <div class="text-[10px] text-white/80">सेव इमेज</div>
+              <div id="studio-saved-count" class="text-lg font-extrabold">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Tool Inner Switcher -->
+        <div class="bg-slate-100 rounded-2xl p-1 grid grid-cols-3 gap-1">
+          <button type="button" data-stool="image" class="studio-tool-btn py-2 rounded-xl text-xs font-bold bg-white text-violet-700 shadow-sm transition">
+            🎨 इमेज
+          </button>
+          <button type="button" data-stool="voice" class="studio-tool-btn py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            🎙️ वॉयसओवर
+          </button>
+          <button type="button" data-stool="video" class="studio-tool-btn py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            🎬 वीडियो
+          </button>
+        </div>
+
+        <!-- TOOL 1: AI IMAGE STUDIO -->
+        <div id="stool-image" class="space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">AI इमेज बनाएँ</h3>
+              <span class="text-[11px] font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded-full">100% फ्री</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-img-preset="Cute 3D Pixar style smiling strawberry princess character in a grand Indian royal palace, warm golden lighting" class="img-preset-btn text-[11px] font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-full hover:bg-rose-100 transition">🍓 3D Fruit Story</button>
+              <button type="button" data-img-preset="Hyper realistic sports car flying off mega ramp over neon city at sunset, dramatic cinematic sparks" class="img-preset-btn text-[11px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full hover:bg-indigo-100 transition">🚗 Gaming Ramp</button>
+              <button type="button" data-img-preset="Vibrant high contrast YouTube thumbnail background with glowing neon lightning and dramatic spotlight" class="img-preset-btn text-[11px] font-semibold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full hover:bg-amber-100 transition">🔥 Thumbnail BG</button>
+            </div>
+
+            <textarea
+              id="img-prompt-input"
+              rows="3"
+              placeholder="अपना सीन लिखें (Hindi या English में, जैसे: 3D cartoon mango king sitting on golden throne)..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white resize-none"
+            ></textarea>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="img-style-select" class="block text-[11px] font-semibold text-slate-500 mb-1">स्टाइल चुनें</label>
+                <select id="img-style-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                  <option value="3D Pixar animation style, ultra detailed, vibrant studio lighting">🎬 3D Pixar</option>
+                  <option value="cinematic movie still, dramatic lighting, 8k photorealistic">🎥 Cinematic</option>
+                  <option value="vibrant anime illustration, crisp lines, studio ghibli glow">✨ Anime</option>
+                  <option value="high contrast YouTube thumbnail art, bold colors, sharp focus">🔥 Thumbnail</option>
+                  <option value="ultra realistic DSLR photography, sharp focus, natural light">📸 Realistic</option>
+                </select>
+              </div>
+              <div>
+                <label for="img-ratio-select" class="block text-[11px] font-semibold text-slate-500 mb-1">साइज़ (Ratio)</label>
+                <select id="img-ratio-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                  <option value="720x1280">📱 9:16 (Reels/Shorts)</option>
+                  <option value="1024x1024">⬛ 1:1 (Square/DP)</option>
+                  <option value="1280x720">🖥️ 16:9 (YouTube)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="img-generate-btn"
+              class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm active:scale-[0.99] transition"
+            >
+              ✨ AI इमेज बनाएँ
+            </button>
+          </div>
+
+          <!-- Image Preview Result -->
+          <div id="img-result-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">तैयार इमेज प्रीव्यू</span>
+              <span id="img-status-badge" class="text-[11px] font-semibold text-violet-600 bg-violet-50 px-2.5 py-0.5 rounded-full">बन रही है...</span>
+            </div>
+            <div class="relative bg-slate-100 rounded-2xl overflow-hidden flex items-center justify-center min-h-[220px]">
+              <div id="img-loader" class="flex flex-col items-center gap-2 py-10 text-slate-500">
+                <div class="w-8 h-8 border-4 border-violet-200 border-t-violet-600 rounded-full animate-spin"></div>
+                <span class="text-xs font-medium">AI आपकी इमेज बना रहा है (5–10 सेकंड)...</span>
+              </div>
+              <img id="img-preview-el" alt="Generated AI Art" class="hidden max-w-full max-h-[420px] h-auto rounded-xl object-contain" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="img-save-btn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">💾 सेव करें</button>
+              <button type="button" id="img-to-video-btn" class="bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold py-2.5 rounded-xl transition">➕ वीडियो में जोड़ें</button>
+              <button type="button" id="img-copy-prompt-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">📋 प्रॉम्प्ट कॉपी</button>
+            </div>
+          </div>
+
+          <!-- Saved Images Gallery -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-700">सेव की गई इमेज गैलरी</h3>
+              <button type="button" id="img-clear-gallery-btn" class="text-[11px] font-semibold text-rose-500 hover:underline">साफ करें</button>
+            </div>
+            <div id="img-gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: VOICEOVER STUDIO -->
+        <div id="stool-voice" class="hidden space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-800">🎙️ वॉयसओवर स्टूडियो</h3>
+              <button type="button" id="voice-pull-script-btn" class="text-[11px] font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full transition">📋 स्क्रिप्ट से लाएँ</button>
+            </div>
+
+            <textarea
+              id="voice-script-input"
+              rows="5"
+              placeholder="अपनी Hindi, Hinglish या English स्क्रिप्ट यहाँ पेस्ट करें..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-y"
+            >नमस्ते दोस्तों! आज की कहानी है एक ऐसे आम की, जिसने पूरे जंगल की सोच बदल दी। वीडियो को अंत तक ज़रूर देखना!</textarea>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
+              <span>शब्द: <strong id="voice-word-count" class="text-slate-800">0</strong></span>
+              <span>अनुमानित समय: <strong id="voice-est-sec" class="text-indigo-600">0 सेकंड</strong></span>
+            </div>
+
+            <div>
+              <label for="voice-select" class="block text-[11px] font-semibold text-slate-500 mb-1">आवाज़ चुनें (Hindi / English)</label>
+              <select id="voice-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                  <span>स्पीड (Speed)</span>
+                  <span id="voice-rate-val">1.0x</span>
+                </div>
+                <input id="voice-rate" type="range" min="0.7" max="1.5" step="0.05" value="1" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                  <span>पिच (Pitch)</span>
+                  <span id="voice-pitch-val">1.0</span>
+                </div>
+                <input id="voice-pitch" type="range" min="0.7" max="1.4" step="0.05" value="1" class="w-full accent-indigo-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="voice-play-btn" class="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition">▶ सुनें</button>
+              <button type="button" id="voice-pause-btn" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2.5 rounded-xl transition">⏸ पॉज़</button>
+              <button type="button" id="voice-stop-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl transition">⏹ बंद करें</button>
+            </div>
+          </div>
+
+          <!-- Optional ElevenLabs Studio MP3 Card -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+            <button type="button" id="el-toggle-btn" class="w-full flex items-center justify-between text-left">
+              <span class="text-xs font-bold text-slate-800">🎧 Studio MP3 डाउनलोड (ElevenLabs — ऑप्शनल)</span>
+              <span id="el-chevron" class="text-xs text-slate-400">▼</span>
+            </button>
+            <div id="el-panel" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
+              <p class="text-[11px] text-slate-500">अगर आपके पास ElevenLabs API Key है, तो यहाँ डालकर सीधे स्टूडियो-क्वालिटी MP3 डाउनलोड कर सकते हैं (की सिर्फ आपके फोन में सेव रहती है)।</p>
+              <input id="el-api-key" type="password" placeholder="ElevenLabs API Key (sk_...)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <input id="el-voice-id" type="text" placeholder="Voice ID (डिफ़ॉल्ट: pNInz6obpgDQGcFmaJgB)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <button type="button" id="el-generate-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl transition">⬇️ Studio MP3 बनाएँ</button>
+              <audio id="el-audio-player" controls class="hidden w-full mt-2"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 3: SCRIPT + TELEPROMPTER + REEL VIDEO MAKER -->
+        <div id="stool-video" class="hidden space-y-3.5">
+          <!-- Script Paste & Scene Splitter -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">📝 स्क्रिप्ट पेस्ट और सीन कटर</h3>
+              <span id="script-duration-badge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">~0 सेकंड</span>
+            </div>
+            <textarea
+              id="studio-script-input"
+              rows="4"
+              placeholder="अपनी पूरी Reel या YouTube Short स्क्रिप्ट यहाँ पेस्ट करें (हर नई लाइन एक नया सीन बनेगी)..."
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white resize-y"
+            >एक दिन स्ट्रॉबेरी रानी ने महल में सबको बुलाया।
+उसने कहा — जो सबसे ईमानदार होगा, वही नया मंत्री बनेगा।
+अंत में एक छोटे से आम ने सच बोलकर सबका दिल जीत लिया!</textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="script-split-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl transition">✂️ सीन में बाँटें</button>
+              <button type="button" id="script-to-voice-btn" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold py-2.5 rounded-xl transition">🎙️ वॉयसओवर में भेजें</button>
+            </div>
+            <div id="script-scenes-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Auto-Scroll Teleprompter -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-emerald-300">📺 ऑटो-स्क्रॉल टेलीप्रॉम्प्टर</h3>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="tp-toggle-btn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-[11px] font-bold px-3 py-1 rounded-lg transition">▶ चलाएँ</button>
+                <button type="button" id="tp-reset-btn" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg transition">↺ रीसेट</button>
+              </div>
+            </div>
+            <div id="tp-box" class="h-32 overflow-y-auto rounded-xl bg-black/40 p-3 text-base font-semibold leading-relaxed text-slate-100 border border-white/10"></div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-300">
+              <span>स्पीड:</span>
+              <input id="tp-speed" type="range" min="1" max="5" step="1" value="2" class="flex-1 accent-emerald-400" />
+            </div>
+          </div>
+
+          <!-- Reel Video Slideshow Maker (Images -> .webm video) -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">🎞️ रील वीडियो मेकर (फोटो → वीडियो)</h3>
+              <span id="video-scenes-count" class="text-[11px] font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full">0 फोटो</span>
+            </div>
+            <p class="text-[11px] text-slate-500">अपने फोन से फोटो चुनें या <strong>🎨 इमेज</strong> टैब से "➕ वीडियो में जोड़ें" दबाएँ, फिर सीधे <strong>9:16 Reel वीडियो</strong> डाउनलोड करें!</p>
+
+            <label class="block w-full text-center bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-xl py-3 px-3 text-xs font-bold text-slate-700 cursor-pointer transition">
+              📁 फोन से फोटो चुनें (1 या ज़्यादा)
+              <input id="video-file-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+
+            <div id="video-thumbs-row" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="video-sec-per-slide" class="block text-[11px] font-semibold text-slate-500 mb-1">हर फोटो का समय</label>
+                <select id="video-sec-per-slide" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
+                  <option value="2">2 सेकंड / फोटो</option>
+                  <option value="3" selected>3 सेकंड / फोटो</option>
+                  <option value="4">4 सेकंड / फोटो</option>
+                </select>
+              </div>
+              <div>
+                <label for="video-caption-input" class="block text-[11px] font-semibold text-slate-500 mb-1">वीडियो पर टेक्स्ट (ऑप्शनल)</label>
+                <input id="video-caption-input" type="text" maxlength="48" placeholder="जैसे: @phalkathastudios" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              </div>
+            </div>
+
+            <div class="flex justify-center bg-slate-950 rounded-2xl p-3">
+              <canvas id="reel-video-canvas" width="360" height="640" class="w-44 h-auto rounded-xl border border-white/15 bg-slate-900"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="video-render-btn" class="bg-gradient-to-r from-rose-600 to-violet-600 hover:from-rose-700 hover:to-violet-700 text-white text-xs font-bold py-3 rounded-xl shadow-sm transition">🎬 वीडियो बनाएँ</button>
+              <button type="button" id="video-clear-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-3 rounded-xl transition">🗑️ फोटो हटाएँ</button>
+            </div>
+            <div id="video-download-wrap" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-800">✅ आपका Reel वीडियो तैयार है!</span>
+              <a id="video-download-link" download="mera_reel_video.webm" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">⬇️ डाउनलोड</a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- SUB-PANEL A: RECIPE ORGANIZER -->
@@ -816,7 +1105,10 @@
         labelEl.textContent = 'आज के सेशन';
         valEl.textContent = `${completedSessions} 🎯`;
       } else if (currentTab === 'more') {
-        if (currentMoreSub === 'game') {
+        if (currentMoreSub === 'studio') {
+          labelEl.textContent = 'स्टूडियो एसेट्स';
+          valEl.textContent = `${studioImages.length + videoFrames.length} 🎬`;
+        } else if (currentMoreSub === 'game') {
           labelEl.textContent = 'बेस्ट रिएक्शन';
           valEl.textContent = gameBestMs > 0 ? `${gameBestMs}ms` : '--';
         } else {
@@ -929,9 +1221,10 @@
         return `
           <div class="rule-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5 ${rule.active ? '' : 'opacity-70'}">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                 <span class="text-xs font-bold tracking-wide bg-violet-100 text-violet-800 px-2.5 py-1 rounded-lg">#${escapeHtml(rule.keyword)}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${rule.active ? 'चालू' : 'बंद'}</span>
+                <button type="button" data-action="toggle-follow" data-id="${rule.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border transition ${rule.requireFollow !== false ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-slate-50 text-slate-500 border-slate-200'}">${rule.requireFollow !== false ? '🔒 Follow ज़रूरी' : '🔓 सीधा DM'}</button>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <button type="button" data-action="toggle-dm" data-id="${rule.id}" aria-label="रूल चालू या बंद करें" class="w-10 h-6 rounded-full transition-colors flex items-center ${toggleBg}">
@@ -1138,6 +1431,7 @@
           : 'more-sub-btn py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
       });
 
+      document.getElementById('subpanel-studio').classList.toggle('hidden', subKey !== 'studio');
       document.getElementById('subpanel-recipes').classList.toggle('hidden', subKey !== 'recipes');
       document.getElementById('subpanel-game').classList.toggle('hidden', subKey !== 'game');
       updateHeaderStat();
@@ -1289,19 +1583,103 @@
     });
 
     // Auto DM Events
+    // --- LIVE RENDER SERVER SYNC ---
+    const DM_SERVER_URL = 'https://auto-dm-server.onrender.com';
+    const DM_KEY_STORAGE = 'mera_daily_app_dm_server_key_v1';
+    const dmKeyInput = document.getElementById('dm-server-key');
+    const dmSyncBadge = document.getElementById('dm-sync-status');
+
+    try {
+      const savedKey = localStorage.getItem(DM_KEY_STORAGE);
+      if (savedKey) {
+        dmKeyInput.value = savedKey;
+        dmSyncBadge.textContent = '🟢 Key सेव है';
+      }
+    } catch (_) {}
+
+    dmKeyInput.addEventListener('input', () => {
+      try { localStorage.setItem(DM_KEY_STORAGE, dmKeyInput.value.trim()); } catch (_) {}
+    });
+
+    async function pushRulesToRender(silent) {
+      const key = dmKeyInput.value.trim();
+      if (!key) {
+        if (!silent) showToast('पहले Verify Token (Key) डालें!');
+        return;
+      }
+      dmSyncBadge.textContent = '⏳ सिंक हो रहा है...';
+      try {
+        const payloadRules = dmRules.map(r => ({
+          id: r.id,
+          keyword: r.keyword,
+          commentReply: r.commentReply,
+          dmText: r.message,
+          link: r.link || '',
+          requireFollow: r.requireFollow !== false,
+          active: r.active !== false
+        }));
+        const res = await fetch(`${DM_SERVER_URL}/api/rules`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': key },
+          body: JSON.stringify({ rules: payloadRules })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Sync failed');
+        dmSyncBadge.textContent = `🟢 लाइव सिंक (${data.count})`;
+        if (!silent) showToast('☁️ सभी रूल्स लाइव Instagram सर्वर पर अपडेट हो गए!');
+      } catch (err) {
+        dmSyncBadge.textContent = '⚠️ सिंक फेल — Key/सर्वर चेक करें';
+        if (!silent) showToast('सर्वर से कनेक्ट नहीं हुआ — नया index.js अपलोड करके फिर ट्राई करें');
+      }
+    }
+
+    async function pullRulesFromRender() {
+      const key = dmKeyInput.value.trim();
+      if (!key) { showToast('पहले Verify Token (Key) डालें!'); return; }
+      dmSyncBadge.textContent = '⏳ लोड हो रहा है...';
+      try {
+        const res = await fetch(`${DM_SERVER_URL}/api/rules`, {
+          headers: { 'x-admin-key': key }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !Array.isArray(data.rules)) throw new Error('Load failed');
+        dmRules = data.rules.map(r => ({
+          id: r.id || ('dm_' + Date.now() + Math.random()),
+          keyword: r.keyword,
+          commentReply: r.commentReply || '',
+          message: r.dmText || r.message || '',
+          link: r.link || '',
+          requireFollow: r.requireFollow !== false,
+          active: r.active !== false
+        }));
+        saveData(AUTODM_KEY, dmRules);
+        renderAutoDmRules();
+        dmSyncBadge.textContent = `🟢 सर्वर से लोड (${dmRules.length})`;
+        showToast('⬇️ लाइव सर्वर के रूल्स ऐप में आ गए!');
+      } catch (err) {
+        dmSyncBadge.textContent = '⚠️ लोड फेल';
+        showToast('सर्वर से रूल्स नहीं आए — Key और नया index.js चेक करें');
+      }
+    }
+
+    document.getElementById('dm-sync-push-btn').addEventListener('click', () => pushRulesToRender(false));
+    document.getElementById('dm-sync-pull-btn').addEventListener('click', pullRulesFromRender);
+
     document.getElementById('autodm-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const kwInput = document.getElementById('dm-keyword');
       const replyInput = document.getElementById('dm-comment-reply');
       const msgInput = document.getElementById('dm-message');
       const linkInput = document.getElementById('dm-link');
+      const followInput = document.getElementById('dm-require-follow');
       const keyword = kwInput.value.trim().toUpperCase();
       const commentReply = replyInput.value.trim();
       const message = msgInput.value.trim();
       const link = linkInput.value.trim();
+      const requireFollow = followInput ? followInput.checked : true;
       if (!keyword || !commentReply || !message) return;
 
-      dmRules.unshift({ id: 'dm_' + Date.now(), keyword, commentReply, message, link, active: true });
+      dmRules.unshift({ id: 'dm_' + Date.now(), keyword, commentReply, message, link, requireFollow, active: true });
       kwInput.value = '';
       replyInput.value = '';
       msgInput.value = '';
@@ -1309,6 +1687,7 @@
       saveData(AUTODM_KEY, dmRules);
       renderAutoDmRules();
       showToast(`#${keyword} Auto DM रूल सेव हो गया!`);
+      pushRulesToRender(true);
     });
 
     document.getElementById('autodm-list').addEventListener('click', (e) => {
@@ -1319,11 +1698,19 @@
         dmRules = dmRules.map(r => (r.id === id ? { ...r, active: !r.active } : r));
         saveData(AUTODM_KEY, dmRules);
         renderAutoDmRules();
+        pushRulesToRender(true);
+      } else if (btn.dataset.action === 'toggle-follow') {
+        dmRules = dmRules.map(r => (r.id === id ? { ...r, requireFollow: !(r.requireFollow !== false) } : r));
+        saveData(AUTODM_KEY, dmRules);
+        renderAutoDmRules();
+        showToast('Follow-to-Unlock सेटिंग अपडेट हुई');
+        pushRulesToRender(true);
       } else if (btn.dataset.action === 'delete-dm') {
         dmRules = dmRules.filter(r => r.id !== id);
         saveData(AUTODM_KEY, dmRules);
         renderAutoDmRules();
         showToast('Auto DM रूल हटा दिया गया');
+        pushRulesToRender(true);
       }
     });
 
@@ -1336,14 +1723,21 @@
       const matched = dmRules.find(r => r.active && commentText.toUpperCase().includes(r.keyword.toUpperCase()));
       resultBox.classList.remove('hidden');
       if (matched) {
+        const isGated = matched.requireFollow !== false;
         resultBox.innerHTML = `
-          <div class="flex items-center gap-1.5 text-emerald-300 font-semibold"><span>✅</span> कीवर्ड मैच हुआ: #${escapeHtml(matched.keyword)}</div>
+          <div class="flex items-center gap-1.5 text-emerald-300 font-semibold"><span>✅</span> कीवर्ड मैच हुआ: #${escapeHtml(matched.keyword)} ${isGated ? '(🔒 Follow-to-Unlock चालू)' : '(🔓 सीधा DM)'}</div>
           <div class="bg-white/10 rounded-lg p-2.5 space-y-1">
             <div class="text-[11px] text-slate-300">💬 पब्लिक कमेंट रिप्लाई:</div>
             <div class="text-white font-medium">${escapeHtml(matched.commentReply)}</div>
           </div>
+          ${isGated ? `
+          <div class="bg-amber-500/20 border border-amber-400/40 rounded-lg p-2.5 space-y-1.5">
+            <div class="text-[11px] text-amber-200 font-semibold">🔒 स्टेप 1 — पहले Follow बटन वाला DM जाएगा:</div>
+            <div class="text-white">नमस्ते! लिंक पाने के लिए पहले @phalkathastudios को Follow करें, फिर नीचे बटन दबाएँ 👇</div>
+            <div class="inline-block bg-white text-slate-900 font-bold px-3 py-1 rounded-full text-[11px]">Follow कर लिया ✅</div>
+          </div>` : ''}
           <div class="bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 rounded-lg p-2.5 space-y-1">
-            <div class="text-[11px] text-purple-100">📩 यूज़र के इनबॉक्स में भेजा गया DM:</div>
+            <div class="text-[11px] text-purple-100">${isGated ? '🎉 स्टेप 2 — Follow वेरिफाई होते ही अनलॉक DM:' : '📩 यूज़र के इनबॉक्स में भेजा गया DM:'}</div>
             <div class="text-white font-medium">${escapeHtml(matched.message)}</div>
             ${matched.link ? `<div class="inline-block mt-1 bg-white text-violet-700 font-semibold px-3 py-1 rounded-lg text-[11px]">🔗 ${escapeHtml(matched.link)}</div>` : ''}
           </div>
@@ -1477,6 +1871,527 @@
       showToast('गेम स्कोर रीसेट हो गया');
     });
 
+    // ==========================================
+    // CREATOR STUDIO (IMAGE + VOICEOVER + VIDEO)
+    // ==========================================
+    const STUDIO_IMG_KEY = 'mera_daily_app_studio_imgs_v2';
+    let studioImages = loadData(STUDIO_IMG_KEY, []);
+    let currentGeneratedImg = null;
+    let videoFrames = [];
+    let currentStudioTool = 'image';
+    let tpTimer = null;
+    let isRenderingVideo = false;
+
+    function switchStudioTool(toolKey) {
+      currentStudioTool = toolKey;
+      document.querySelectorAll('.studio-tool-btn').forEach(btn => {
+        const active = btn.dataset.stool === toolKey;
+        btn.className = active
+          ? 'studio-tool-btn py-2 rounded-xl text-xs font-bold bg-white text-violet-700 shadow-sm transition'
+          : 'studio-tool-btn py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+      document.getElementById('stool-image').classList.toggle('hidden', toolKey !== 'image');
+      document.getElementById('stool-voice').classList.toggle('hidden', toolKey !== 'voice');
+      document.getElementById('stool-video').classList.toggle('hidden', toolKey !== 'video');
+    }
+
+    document.querySelectorAll('.studio-tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchStudioTool(btn.dataset.stool));
+    });
+
+    // --- 1. AI IMAGE STUDIO ---
+    document.querySelectorAll('.img-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('img-prompt-input').value = btn.dataset.imgPreset;
+        showToast('प्रॉम्प्ट भर गया! अब "AI इमेज बनाएँ" दबाएँ');
+      });
+    });
+
+    function renderStudioGallery() {
+      const grid = document.getElementById('img-gallery-grid');
+      const countEl = document.getElementById('studio-saved-count');
+      if (countEl) countEl.textContent = studioImages.length;
+      if (!studioImages.length) {
+        grid.innerHTML = '<div class="col-span-2 text-center text-xs text-slate-400 py-5 border border-dashed border-slate-200 rounded-xl">अभी कोई इमेज सेव नहीं है। ऊपर से पहली AI इमेज बनाएँ!</div>';
+        updateHeaderStat();
+        return;
+      }
+      grid.innerHTML = studioImages.map(item => `
+        <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-200/80 flex flex-col">
+          <img src="${escapeHtml(item.url)}" alt="Saved AI Art" class="w-full h-32 object-cover bg-slate-200" />
+          <div class="p-2 flex items-center justify-between gap-1">
+            <button type="button" data-saction="add-vid" data-sid="${item.id}" class="text-[10px] font-bold text-violet-700 bg-violet-50 px-2 py-1 rounded-lg">➕ वीडियो</button>
+            <button type="button" data-saction="del-img" data-sid="${item.id}" class="text-[10px] font-bold text-rose-500 px-1.5 py-1">✕</button>
+          </div>
+        </div>
+      `).join('');
+      updateHeaderStat();
+    }
+
+    document.getElementById('img-generate-btn').addEventListener('click', () => {
+      const rawPrompt = document.getElementById('img-prompt-input').value.trim();
+      if (!rawPrompt) {
+        showToast('पहले इमेज के लिए कुछ लिखें!');
+        return;
+      }
+      const style = document.getElementById('img-style-select').value;
+      const [w, h] = document.getElementById('img-ratio-select').value.split('x');
+      const fullPrompt = `${rawPrompt}, ${style}, masterpiece, high detail`;
+      const seed = Math.floor(Math.random() * 999999);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true`;
+
+      const card = document.getElementById('img-result-card');
+      const loader = document.getElementById('img-loader');
+      const imgEl = document.getElementById('img-preview-el');
+      const badge = document.getElementById('img-status-badge');
+
+      card.classList.remove('hidden');
+      loader.classList.remove('hidden');
+      imgEl.classList.add('hidden');
+      badge.textContent = 'बन रही है...';
+      badge.className = 'text-[11px] font-semibold text-violet-600 bg-violet-50 px-2.5 py-0.5 rounded-full';
+
+      currentGeneratedImg = { id: 'img_' + Date.now(), prompt: fullPrompt, url };
+
+      imgEl.onload = () => {
+        loader.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        badge.textContent = '✅ तैयार है';
+        badge.className = 'text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full';
+      };
+      imgEl.onerror = () => {
+        loader.classList.add('hidden');
+        badge.textContent = '⚠️ नेटवर्क धीमा है — फिर ट्राई करें';
+        badge.className = 'text-[11px] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full';
+        showToast('इमेज लोड नहीं हुई — एक बार फिर दबाएँ');
+      };
+      imgEl.src = url;
+    });
+
+    document.getElementById('img-save-btn').addEventListener('click', () => {
+      if (!currentGeneratedImg) return;
+      if (!studioImages.some(i => i.url === currentGeneratedImg.url)) {
+        studioImages.unshift(currentGeneratedImg);
+        if (studioImages.length > 12) studioImages = studioImages.slice(0, 12);
+        saveData(STUDIO_IMG_KEY, studioImages);
+        renderStudioGallery();
+      }
+      const a = document.createElement('a');
+      a.href = currentGeneratedImg.url;
+      a.target = '_blank';
+      a.download = `creator_studio_${Date.now()}.png`;
+      a.click();
+      showToast('इमेज गैलरी में सेव हो गई!');
+    });
+
+    document.getElementById('img-copy-prompt-btn').addEventListener('click', () => {
+      if (!currentGeneratedImg) return;
+      const text = currentGeneratedImg.prompt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('प्रॉम्प्ट कॉपी हो गया!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('प्रॉम्प्ट कॉपी हो गया!'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function addUrlToVideoFrames(url) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        videoFrames.push({ id: 'vf_' + Date.now() + Math.random(), src: url, imgEl: img });
+        renderVideoThumbs();
+        drawVideoPreviewFrame(0);
+        showToast('फोटो वीडियो मेकर में जुड़ गई! 🎬');
+      };
+      img.onerror = () => {
+        const fallbackImg = new Image();
+        fallbackImg.onload = () => {
+          videoFrames.push({ id: 'vf_' + Date.now() + Math.random(), src: url, imgEl: fallbackImg, tainted: true });
+          renderVideoThumbs();
+          showToast('फोटो जुड़ गई (डाउनलोड के लिए फोन गैलरी से भी चुन सकते हैं)');
+        };
+        fallbackImg.src = url;
+      };
+      img.src = url;
+    }
+
+    document.getElementById('img-to-video-btn').addEventListener('click', () => {
+      if (!currentGeneratedImg) return;
+      addUrlToVideoFrames(currentGeneratedImg.url);
+    });
+
+    document.getElementById('img-gallery-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-saction]');
+      if (!btn) return;
+      const item = studioImages.find(i => i.id === btn.dataset.sid);
+      if (!item) return;
+      if (btn.dataset.saction === 'del-img') {
+        studioImages = studioImages.filter(i => i.id !== item.id);
+        saveData(STUDIO_IMG_KEY, studioImages);
+        renderStudioGallery();
+        showToast('इमेज हटा दी गई');
+      } else if (btn.dataset.saction === 'add-vid') {
+        addUrlToVideoFrames(item.url);
+        switchStudioTool('video');
+      }
+    });
+
+    document.getElementById('img-clear-gallery-btn').addEventListener('click', () => {
+      studioImages = [];
+      saveData(STUDIO_IMG_KEY, studioImages);
+      renderStudioGallery();
+      showToast('गैलरी साफ हो गई');
+    });
+
+    // --- 2. VOICEOVER STUDIO ---
+    let availableVoices = [];
+    function populateVoices() {
+      const select = document.getElementById('voice-select');
+      if (!('speechSynthesis' in window)) {
+        select.innerHTML = '<option value="">ब्राउज़र वॉयस सपोर्ट नहीं करता</option>';
+        return;
+      }
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      if (!availableVoices.length) {
+        select.innerHTML = '<option value="">डिफ़ॉल्ट सिस्टम आवाज़ (Hindi/English)</option>';
+        return;
+      }
+      const sorted = [...availableVoices].sort((a, b) => {
+        const score = v => v.lang.startsWith('hi') ? 0 : (v.lang === 'en-IN' ? 1 : (v.lang.startsWith('en') ? 2 : 3));
+        return score(a) - score(b);
+      });
+      availableVoices = sorted;
+      select.innerHTML = sorted.map((v, idx) => `<option value="${idx}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+    }
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function updateVoiceStats() {
+      const text = document.getElementById('voice-script-input').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const rate = parseFloat(document.getElementById('voice-rate').value) || 1;
+      const sec = Math.max(0, Math.round((words / 2.3) / rate));
+      document.getElementById('voice-word-count').textContent = words;
+      document.getElementById('voice-est-sec').textContent = `${sec} सेकंड`;
+    }
+
+    document.getElementById('voice-script-input').addEventListener('input', updateVoiceStats);
+    document.getElementById('voice-rate').addEventListener('input', (e) => {
+      document.getElementById('voice-rate-val').textContent = `${parseFloat(e.target.value).toFixed(2)}x`;
+      updateVoiceStats();
+    });
+    document.getElementById('voice-pitch').addEventListener('input', (e) => {
+      document.getElementById('voice-pitch-val').textContent = parseFloat(e.target.value).toFixed(2);
+    });
+
+    document.getElementById('voice-pull-script-btn').addEventListener('click', () => {
+      const s = document.getElementById('studio-script-input').value.trim();
+      if (!s) { showToast('वीडियो टैब में स्क्रिप्ट खाली है'); return; }
+      document.getElementById('voice-script-input').value = s;
+      updateVoiceStats();
+      showToast('स्क्रिप्ट वॉयसओवर में आ गई!');
+    });
+
+    document.getElementById('voice-play-btn').addEventListener('click', () => {
+      const text = document.getElementById('voice-script-input').value.trim();
+      if (!text) { showToast('पहले स्क्रिप्ट लिखें!'); return; }
+      if (!('speechSynthesis' in window)) { showToast('इस ब्राउज़र में वॉयस उपलब्ध नहीं है'); return; }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const idx = parseInt(document.getElementById('voice-select').value, 10);
+      if (!Number.isNaN(idx) && availableVoices[idx]) {
+        utter.voice = availableVoices[idx];
+        utter.lang = availableVoices[idx].lang;
+      } else {
+        utter.lang = 'hi-IN';
+      }
+      utter.rate = parseFloat(document.getElementById('voice-rate').value) || 1;
+      utter.pitch = parseFloat(document.getElementById('voice-pitch').value) || 1;
+      window.speechSynthesis.speak(utter);
+      showToast('🎙️ वॉयसओवर चल रहा है...');
+    });
+
+    document.getElementById('voice-pause-btn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        showToast('▶ फिर से चालू');
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        showToast('⏸ पॉज़ किया गया');
+      }
+    });
+
+    document.getElementById('voice-stop-btn').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      showToast('⏹ वॉयसओवर बंद');
+    });
+
+    // Optional ElevenLabs MP3
+    document.getElementById('el-toggle-btn').addEventListener('click', () => {
+      const p = document.getElementById('el-panel');
+      const hidden = p.classList.toggle('hidden');
+      document.getElementById('el-chevron').textContent = hidden ? '▼' : '▲';
+    });
+
+    document.getElementById('el-generate-btn').addEventListener('click', async () => {
+      const key = document.getElementById('el-api-key').value.trim();
+      const voiceId = document.getElementById('el-voice-id').value.trim() || 'pNInz6obpgDQGcFmaJgB';
+      const text = document.getElementById('voice-script-input').value.trim();
+      if (!key) { showToast('पहले अपनी ElevenLabs API Key डालें'); return; }
+      if (!text) { showToast('पहले स्क्रिप्ट लिखें'); return; }
+      const btn = document.getElementById('el-generate-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ MP3 बन रहा है...';
+      try {
+        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+          method: 'POST',
+          headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' })
+        });
+        if (!res.ok) throw new Error('API Error ' + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const player = document.getElementById('el-audio-player');
+        player.src = url;
+        player.classList.remove('hidden');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `voiceover_${Date.now()}.mp3`;
+        a.click();
+        showToast('✅ Studio MP3 डाउनलोड हो गया!');
+      } catch (err) {
+        showToast('MP3 नहीं बना — API Key या इंटरनेट चेक करें');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⬇️ Studio MP3 बनाएँ';
+      }
+    });
+
+    // --- 3. SCRIPT CUTTER + TELEPROMPTER + REEL VIDEO MAKER ---
+    function renderScriptScenes() {
+      const text = document.getElementById('studio-script-input').value.trim();
+      const lines = text ? text.split(/\n+/).map(l => l.trim()).filter(Boolean) : [];
+      const totalWords = text ? text.split(/\s+/).length : 0;
+      const totalSec = Math.max(0, Math.round(totalWords / 2.3));
+      document.getElementById('script-duration-badge').textContent = `~${totalSec} सेकंड (${lines.length} सीन)`;
+      document.getElementById('tp-box').textContent = text || 'ऊपर स्क्रिप्ट लिखें, वह यहाँ टेलीप्रॉम्प्टर में दिखेगी...';
+
+      const list = document.getElementById('script-scenes-list');
+      if (!lines.length) { list.innerHTML = ''; return; }
+      let secCursor = 0;
+      list.innerHTML = lines.map((line, i) => {
+        const wCount = line.split(/\s+/).length;
+        const dur = Math.max(2, Math.round(wCount / 2.3));
+        const start = secCursor;
+        secCursor += dur;
+        return `
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-emerald-700">सीन ${i + 1} • 0:${String(start).padStart(2, '0')}–0:${String(secCursor).padStart(2, '0')}</span>
+              <button type="button" data-scene-img="${escapeHtml(line)}" class="text-[10px] font-bold text-violet-700 bg-violet-100 hover:bg-violet-200 px-2 py-0.5 rounded-lg">🎨 इमेज बनाएँ</button>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(line)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('studio-script-input').addEventListener('input', renderScriptScenes);
+    document.getElementById('script-split-btn').addEventListener('click', () => {
+      renderScriptScenes();
+      showToast('स्क्रिप्ट सीन-बाय-सीन तैयार हो गई! ✂️');
+    });
+    document.getElementById('script-to-voice-btn').addEventListener('click', () => {
+      document.getElementById('voice-script-input').value = document.getElementById('studio-script-input').value;
+      updateVoiceStats();
+      switchStudioTool('voice');
+      showToast('स्क्रिप्ट वॉयसओवर स्टूडियो में आ गई!');
+    });
+
+    document.getElementById('script-scenes-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-scene-img]');
+      if (!btn) return;
+      document.getElementById('img-prompt-input').value = btn.dataset.sceneImg;
+      switchStudioTool('image');
+      showToast('सीन इमेज स्टूडियो में भर गया — अब "AI इमेज बनाएँ" दबाएँ!');
+    });
+
+    // Teleprompter
+    function stopTeleprompter() {
+      if (tpTimer) { clearInterval(tpTimer); tpTimer = null; }
+      document.getElementById('tp-toggle-btn').textContent = '▶ चलाएँ';
+    }
+    document.getElementById('tp-toggle-btn').addEventListener('click', () => {
+      const box = document.getElementById('tp-box');
+      if (tpTimer) {
+        stopTeleprompter();
+      } else {
+        document.getElementById('tp-toggle-btn').textContent = '⏸ रोकें';
+        tpTimer = setInterval(() => {
+          const spd = parseInt(document.getElementById('tp-speed').value, 10) || 2;
+          box.scrollTop += spd * 0.8;
+          if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) {
+            stopTeleprompter();
+          }
+        }, 50);
+      }
+    });
+    document.getElementById('tp-reset-btn').addEventListener('click', () => {
+      stopTeleprompter();
+      document.getElementById('tp-box').scrollTop = 0;
+    });
+
+    // Reel Video Slideshow Maker
+    function drawVideoPreviewFrame(index, zoom = 1.0) {
+      const canvas = document.getElementById('reel-video-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!videoFrames.length) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('9:16 Reel प्रीव्यू', canvas.width / 2, canvas.height / 2 - 10);
+        ctx.font = '12px sans-serif';
+        ctx.fillText('ऊपर से 1 या ज़्यादा फोटो चुनें', canvas.width / 2, canvas.height / 2 + 16);
+        return;
+      }
+
+      const frame = videoFrames[index % videoFrames.length];
+      const img = frame.imgEl;
+      if (img && img.naturalWidth > 0) {
+        const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight) * zoom;
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = (canvas.width - dw) / 2;
+        const dy = (canvas.height - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      const caption = document.getElementById('video-caption-input').value.trim();
+      if (caption) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fillRect(20, canvas.height - 96, canvas.width - 40, 56);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(caption, canvas.width / 2, canvas.height - 62, canvas.width - 60);
+      }
+    }
+
+    function renderVideoThumbs() {
+      document.getElementById('video-scenes-count').textContent = `${videoFrames.length} फोटो`;
+      const row = document.getElementById('video-thumbs-row');
+      row.innerHTML = videoFrames.map((f, idx) => `
+        <div class="relative shrink-0 w-14 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+          <img src="${f.src}" alt="Scene ${idx + 1}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-0.5 left-0.5 bg-black/70 text-white text-[9px] font-bold px-1 rounded">${idx + 1}</span>
+        </div>
+      `).join('');
+      updateHeaderStat();
+    }
+
+    document.getElementById('video-file-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            videoFrames.push({ id: 'vf_' + Date.now() + Math.random(), src: ev.target.result, imgEl: img });
+            renderVideoThumbs();
+            drawVideoPreviewFrame(0);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+      showToast(`${files.length} फोटो जुड़ गईं!`);
+    });
+
+    document.getElementById('video-caption-input').addEventListener('input', () => drawVideoPreviewFrame(0));
+
+    document.getElementById('video-clear-btn').addEventListener('click', () => {
+      videoFrames = [];
+      renderVideoThumbs();
+      drawVideoPreviewFrame(0);
+      document.getElementById('video-download-wrap').classList.add('hidden');
+      showToast('सभी वीडियो फोटो हटा दी गईं');
+    });
+
+    document.getElementById('video-render-btn').addEventListener('click', () => {
+      if (isRenderingVideo) return;
+      if (!videoFrames.length) { showToast('पहले कम से कम 1 फोटो चुनें!'); return; }
+      const canvas = document.getElementById('reel-video-canvas');
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        showToast('यह ब्राउज़र वीडियो रिकॉर्डिंग सपोर्ट नहीं करता (Chrome में खोलें)');
+        return;
+      }
+
+      isRenderingVideo = true;
+      const btn = document.getElementById('video-render-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ वीडियो बन रहा है...';
+      document.getElementById('video-download-wrap').classList.add('hidden');
+
+      const secPerSlide = parseInt(document.getElementById('video-sec-per-slide').value, 10) || 3;
+      const totalDurationMs = videoFrames.length * secPerSlide * 1000;
+      const chunks = [];
+
+      try {
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+        recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const link = document.getElementById('video-download-link');
+          link.href = url;
+          document.getElementById('video-download-wrap').classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = '🎬 वीडियो बनाएँ';
+          isRenderingVideo = false;
+          showToast('🎉 आपका Reel वीडियो तैयार है — डाउनलोड करें!');
+        };
+
+        recorder.start();
+        const startTime = performance.now();
+        function animateFrame(now) {
+          const elapsed = now - startTime;
+          if (elapsed >= totalDurationMs) {
+            recorder.stop();
+            return;
+          }
+          const slideIdx = Math.min(videoFrames.length - 1, Math.floor(elapsed / (secPerSlide * 1000)));
+          const slideProgress = (elapsed % (secPerSlide * 1000)) / (secPerSlide * 1000);
+          const zoom = 1.0 + slideProgress * 0.12;
+          drawVideoPreviewFrame(slideIdx, zoom);
+          requestAnimationFrame(animateFrame);
+        }
+        requestAnimationFrame(animateFrame);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '🎬 वीडियो बनाएँ';
+        isRenderingVideo = false;
+        showToast('ऑनलाइन इमेज ब्लॉक हुई — फोन गैलरी की फोटो से ट्राई करें');
+      }
+    });
+
     // Initial Render
     renderHabits();
     renderMoney();
@@ -1485,8 +2400,13 @@
     renderFocusTasks();
     renderRecipes();
     renderGameStats();
-    switchMoreSub('recipes');
-    switchTab('more');
+    renderStudioGallery();
+    updateVoiceStats();
+    renderScriptScenes();
+    drawVideoPreviewFrame(0);
+    switchStudioTool('image');
+    switchMoreSub('studio');
+    switchTab('autodm');
   </script>
 </body>
 </html>
